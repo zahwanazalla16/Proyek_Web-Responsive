@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahwa Nazala Khalisan Herdiyana - Portofolio</title>
+    <style>
+        /* Import font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #b3d0f1 0%, #b5d3f0 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(219, 206, 206, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #5a7ba8;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 400;
+        }
+
+        /* Home Section */
+        .home {
+            margin-top: 80px;
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-pic {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .home h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .home p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Contact Icons */
+        .home-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .home-contact-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .home-contact-box:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .home-contact-box a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .section {
+            background: #ccd4dc;
+            margin: 2rem 0;
+            padding: 3rem 0;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        /* About Me */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-box {
+            background: #fef7ed;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #5a7ba8;
+        }
+
+        .about-box h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .education-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .education-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e8e8e8;
+            font-weight: 300;
+        }
+
+        .education-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-box {
+            background: #fef7ed;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .skill-box h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        /* Projects */
+        .projects-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .github-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #5a7ba8, #7b9bc4);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .github-link:hover {
+            box-shadow: 0 5px 15px rgba(90, 123, 168, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #dcb1b1;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #5a7ba8;
+        }
+
+        .project-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .project-card p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: center;
+            max-width: 100%;
+            loading: lazy;
+            transition: transform 0.3s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+            }
+
+            .home h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .home-contact {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .home {
+                padding: 2rem 0;
+            }
+
+            .profile-pic {
+                width: 200px;
+                height: 200px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-contact {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Portfolio</div>
+            <ul class="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="home">
+        <div class="container">
+            <img src="foto1.png" alt="Profile Picture" class="profile-pic">
+            <h1>Zahwa Nazala Khalisan Herdiyana</h1>
+            <p>Mahasiswa D3 Teknik Informatika Politeknik Negeri Bandung.</p>
+            
+            <div class="home-contact">
+                <div class="home-contact-box">
+                    <a href="https://instagram.com/zahwanazalla" target="_blank">📷</a>
+                </div>
+                <div class="home-contact-box">
+                    <a href="https://wa.me/6285963163995" target="_blank">☎</a>
+                </div>
+                <div class="home-contact-box">
+                    <a href="https://github.com/zahwanazalla16" target="_blank">💻</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-box">
+                    <h3>👨‍🎓 About Me</h3>
+                    <p>Halo, saya Zahwa Nazala Khalisan Herdiyana nama panggilan saya Zahwa. Sekarang saya mahasiswa D3 Teknik Informatika di Politeknik Negeri Bandung</p>
+                    <p>Saya belum punya basic apapun untuk masuk kesini, jadi memulai semuanya dari 0. Meskipun begitu saya mau mempelajari dan mengembangkan keterampilan saya untuk masa depan saya.</p>
+                </div>
+                
+                <div class="about-box">
+                    <h3>🎓 Education History</h3>
+                    <ul class="education-list">
+                        <li><strong>Elementary School</strong> - SDN Karang Pawulang (2013-2018)</li>
+                        <li><strong>Junior High School</strong> - SMPN 7 Bandung (2019-2021)</li>
+                        <li><strong>Senior High School</strong> - SMAN 12 Bandung (2022-2024)</li>
+                        <li><strong>University</strong> - Politeknik Negeri Bandung, Computer Science (2024-Now)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Bahasa C</h3>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>Raylib</h3>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>HTML</h3>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>CSS</h3>
+                </div>
+                
+                <div class="skill-box">
+                    <h3>Swimming🏊🏻‍♀</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="projects-header">
+                <h2>Projects</h2>
+                <a href="https://github.com/zahwanazalla16" target="_blank" class="github-link">
+                    🔗 View Projects on GitHub
+                </a>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Game Bricks Breaker</h3>
+                    <p>Mengembangkan game menghancurkan balok menggunakan bola dan paddle dengan bahasa C dan Raylib untuk tugas kuliah (proyek 2).</p>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Pemesanan Tiket Pesawat</h3>
+                    <p>Membuat program untuk melakukan kegiatan pembelian tiket pesawat dengan bahasa C.</p>
+                    <p>Program ini dapat dilakukan oleh user maupun admin. Dibuat untuk tugas kuliah (DDP).</p>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Pemesanan Tiket Pesawat 2</h3>
+                    <p>Perbedaan dengan project sebelumnya yaitu pada struktur data yang menggunakan Queue, Stack, Tree, dan Linked List.</p>
+                    <p>Fitur yang membedakan disini, user mengantri untuk Check-In hingga di approve admin sesuai antrian Queue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2>Photo Gallery</h2>
+            <div class="gallery-grid">
+                <img src="foto2.JPG" width="=300" height="200" class="photo-gallery">
+                <img src="foto3.PNG" width="=300" height="200" class="photo-gallery">
+                <img src="foto1.png" width="=300" height="200" class="gallery-photo">
+                <img src="foto4.JPG" width="=300" height="200" class="gallery-photo">
+                <img src="foto5.JPG" width="=300" height="200" class="gallery-photo">
+                <img src="foto6.JPG" width="=300" height="200" class="gallery-photo">
+                
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for navigation links //
+        const navLinks = document.querySelectorAll('a[href^="#"]');
+        
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight active navigation
+        window.addEventListener('scroll', function() {
+            let currentSection = '';
+            const allSections = document.querySelectorAll('section');
+            
+            allSections.forEach(function(section) {
+                const sectionTop = section.offsetTop;
+                const scrollPosition = window.scrollY;
+                
+                if (scrollPosition >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            const allNavLinks = document.querySelectorAll('.nav-list a');
+            allNavLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
